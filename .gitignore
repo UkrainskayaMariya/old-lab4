@@ -1,0 +1,25 @@
+# Unreal Engine
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+
+# IDE
+.vs/
+.idea/
+.vscode/
+
+# Visual Studio
+*.sln
+*.suo
+*.user
+
+# Build
+Builds/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

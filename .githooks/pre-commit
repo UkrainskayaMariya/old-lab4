@@ -1,0 +1,33 @@
+#!/bin/sh
+
+git diff --cached --name-only --diff-filter=ACMR | while IFS= read -r file
+do
+    case "$file" in
+        */Saved/*|Saved/*|*/Intermediate/*|Intermediate/*|*/Binaries/*|Binaries/*|*/DerivedDataCache/*|DerivedDataCache/*|*/.vs/*|.vs/*)
+            echo "ERROR: File from a forbidden folder: $file"
+            exit 1
+            ;;
+    esac
+
+    if [ -f "$file" ]; then
+        size=$(wc -c < "$file")
+
+        if [ "$size" -gt 52428800 ]; then
+            filter=$(git check-attr filter -- "$file")
+
+            if [ "$filter" != "$file: filter: lfs" ]; then
+                echo "ERROR: File is larger than 50 MB and is not tracked by Git LFS: $file"
+                exit 1
+            fi
+        fi
+    fi
+done
+
+result=$?
+
+if [ "$result" -ne 0 ]; then
+    exit 1
+fi
+
+echo "Pre-commit check passed."
+exit 0

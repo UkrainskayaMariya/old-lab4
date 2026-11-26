@@ -1,3 +1,3 @@
-[submodule "ContentSharedAssets"]
-	path = ContentSharedAssets
+[submodule "Plugins/ContentSharedAssets"]
+	path = Plugins/ContentSharedAssets
 	url = https://github.com/PixelIndieDev/Vertex-Lighting-Plugin-For-Unreal-Engine-5.git

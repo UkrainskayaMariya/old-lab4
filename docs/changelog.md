@@ -1,0 +1,1 @@
+- Added a cube that disappears when touched.
